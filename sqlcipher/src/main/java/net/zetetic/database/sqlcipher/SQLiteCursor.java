@@ -29,6 +29,8 @@ import net.zetetic.database.Logger;
 import java.util.HashMap;
 import java.util.Map;
 
+import android.os.Bundle;
+
 /**
  * A Cursor implementation that exposes results from a query on a
  * {@link SQLiteDatabase}.
@@ -104,6 +106,10 @@ public class SQLiteCursor extends AbstractWindowedCursor {
         mQuery = query;
 
         mColumns = query.getColumnNames();
+        Bundle extras = new Bundle();
+        extras.putStringArray("tableNames", query.getColumTableNames());
+        extras.putStringArray("columnTypes", query.getColumnTypes());
+        setExtras(extras);
     }
 
     /**
